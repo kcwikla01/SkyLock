@@ -1,8 +1,8 @@
 // FileList.tsx
 import React, { useRef, useState, useEffect } from 'react'
 import { FileDto, getId, getName } from '../types'
-import FileTile from '../Components/FileTile'
-import FolderTile from '../Components/FolderTile'
+import FileTile from '../components/FileTile'
+import FolderTile from '../components/FolderTile'
 import { decryptPrefixedIVBlobToArrayBuffer, createThumbnail } from '../utils/cryptoUtils'
 
 type Props = {

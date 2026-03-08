@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import keycloak from '../Auth/keycloak'
+import keycloak from '../auth/keycloak'
 import { backendLogin } from '../services/api'
 
 type TokenParsed = Record<string, any> | undefined

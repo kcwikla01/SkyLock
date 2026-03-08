@@ -9,3 +9,37 @@ services:
       KEYCLOAK_ADMIN_PASSWORD: 1qaz@WSX
     command: start-dev
 
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sql_server
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=ayowe3456S
+    ports:
+      - "1433:1433"
+  skylock-web:
+    container_name: skylock_web
+    build:
+      context: .
+      dockerfile: Skylock.WEB/Dockerfile
+    command: dotnet Skylock.WEB.dll
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:8080
+      - Database__ConnectionString=Server=sqlserver;Database=SkylockDB;User Id=sa;Password=ayowe3456S;TrustServerCertificate=True;Connect Timeout=30;
+      - Keycloak__AuthorizationUrl=http://192.168.100.7:8080/realms/TwojRealm/protocol/openid-connect/auth
+      - Authentication__MetadataAddress=http://keycloak:8080/realms/TwojRealm/.well-known/openid-configuration
+      - Authentication__ValidIssuer=http://192.168.100.7:8080/realms/TwojRealm
+      - Authentication__Audience=twoj-client-id
+    depends_on:
+      - sqlserver
+      - keycloak
+  skylock-front:
+    build:
+      context: ./skylock.frontent
+    container_name: skylock_frontent
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
