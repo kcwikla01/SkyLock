@@ -40,6 +40,12 @@ export async function createDirectory(token: string, folderPath: string = "") {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
     });
+
+    if (res.status === 409) {
+        alert('Directory already exists');
+        return;
+    }
+
     if (!res.ok) throw new Error(`Błąd Directory: ${res.status}`);
     return await res;
 }
