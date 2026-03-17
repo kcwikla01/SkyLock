@@ -43,7 +43,13 @@ namespace Skylock.ApplicationServices
             
             var rootPath = Path.Combine(_storagePath, keycloakId.ToString(), folderPath);
             if (!Directory.Exists(rootPath))
+            {
                 Directory.CreateDirectory(rootPath);
+            }
+            else
+            {
+                return new ConflictObjectResult("Directory is already exist");
+            }
 
             var file = new Database.Models.File
             {
