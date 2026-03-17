@@ -5,6 +5,7 @@ import { getId, getName, FileDto } from './types'
 import * as api from './services/api'
 import Header from './components/Header'
 import FileList from './components/FileList'
+import AboutModal from './components/AboutModal'
 import { encryptFilePrefixedIV, decryptPrefixedIVBlobToArrayBuffer } from './utils/cryptoUtils'
 
 export default function App() {
@@ -28,11 +29,18 @@ export default function App() {
     const [directories, setDirectories] = useState<string[]>([]);
     const [currentPath, setCurrentPath] = useState<string>("");
 
+    // showAbout state + setter (this is where setShowAbout comes from)
+    const [showAbout, setShowAbout] = useState(false)
+
     const handleFolderClick = (folderName: string) => {
         const nextPath = currentPath === "" ? folderName : `${currentPath}\\${folderName}`;
         setCurrentPath(nextPath);
-        fetchFiles(next)
+        void fetchFiles(nextPath)
     };
+
+    function handleAboutSite() {
+        setShowAbout(true)
+    }
 
     const handleBack = () => {
         if (currentPath === "") return;
@@ -178,7 +186,7 @@ export default function App() {
 
     return (
         <div className="page">
-            <Header authenticated={authenticated} displayName={displayName} onLogout={logout} />
+            <Header authenticated={authenticated} displayName={displayName} onLogout={logout} onAboutSite={handleAboutSite} />
 
             <main className="content">
                 {!authenticated ? (
@@ -208,6 +216,8 @@ export default function App() {
                                 <p className="hint">{status}</p>
                             </section>
                         )}
+
+                        {showAbout && <AboutModal onClose={() => setShowAbout(false)} />}
                     </>
                 )}
             </main>

@@ -4,9 +4,10 @@ type Props = {
     authenticated: boolean
     displayName: string
     onLogout: () => void
+    onAboutSite: () => void
 }
 
-export default function Header({ authenticated, displayName, onLogout }: Props) {
+export default function Header({ authenticated, displayName, onLogout, onAboutSite }: Props) {
     return (
         <>
             {authenticated && (
@@ -16,6 +17,9 @@ export default function Header({ authenticated, displayName, onLogout }: Props) 
                     </div>
                     <button className="btn btn-outline-light btn-sm" onClick={onLogout}>
                         Wyloguj
+                    </button>
+                    <button className="btn btn-outline-light btn-sm" onClick={onAboutSite}>
+                        O stronie
                     </button>
                 </div>
             )}
