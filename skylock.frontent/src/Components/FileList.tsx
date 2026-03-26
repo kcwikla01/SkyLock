@@ -54,7 +54,7 @@ export default function FileList({ files, busyId, busyUpload, sub, onDownload, o
     }, [files, sub]);
 
     return (
-        <section className="card">
+        <section className="card" style={{ minHeight: '70vh' }}>
             <div className="card-header-row">
                 <h2>Twoje pliki</h2>
                 <div className="card-actions">

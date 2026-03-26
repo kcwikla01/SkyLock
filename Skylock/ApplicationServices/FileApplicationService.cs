@@ -124,7 +124,7 @@ namespace Skylock.ApplicationServices
             var fileName = Guid.NewGuid().ToString();
             var storagePath = storageAggregate.SaveFile(file, fileName, user, FilePath);
 
-            var addedFile = await _manageFileUoW.AddFileToDB(userLoginDto.KeycloakId, file.FileName, fileName, StorageAggregateType, storagePath);
+            var addedFile = await _manageFileUoW.AddFileToDB(userLoginDto.KeycloakId, file.FileName, fileName, StorageAggregateType, storagePath, file.Length);
 
             return new OkObjectResult(new { Message = $"File uploaded successfully - {addedFile.Id}" });
         }

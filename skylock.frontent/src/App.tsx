@@ -6,6 +6,8 @@ import * as api from './services/api'
 import Header from './components/Header'
 import FileList from './components/FileList'
 import AboutModal from './components/AboutModal'
+import StatisticsModal from './components/StatisticsModal'
+import LoginSite from './components/LoginSite'
 import { encryptFilePrefixedIV, decryptPrefixedIVBlobToArrayBuffer } from './utils/cryptoUtils'
 
 export default function App() {
@@ -31,6 +33,7 @@ export default function App() {
 
     // showAbout state + setter (this is where setShowAbout comes from)
     const [showAbout, setShowAbout] = useState(false)
+    const [showStats, setShowStats] = useState(false)
 
     const handleFolderClick = (folderName: string) => {
         const nextPath = currentPath === "" ? folderName : `${currentPath}\\${folderName}`;
@@ -40,6 +43,10 @@ export default function App() {
 
     function handleAboutSite() {
         setShowAbout(true)
+    }
+
+    function handleStatsSite() {
+        setShowStats(true)
     }
 
     const handleBack = () => {
@@ -186,15 +193,11 @@ export default function App() {
 
     return (
         <div className="page">
-            <Header authenticated={authenticated} displayName={displayName} onLogout={logout} onAboutSite={handleAboutSite} />
+            <Header authenticated={authenticated} displayName={displayName} onLogout={logout} onAboutSite={handleAboutSite} onStatsSite= {handleStatsSite} />
 
             <main className="content">
                 {!authenticated ? (
-                    <section className="card">
-                        <h2>Witaj!</h2>
-                        <p>Zaloguj się, aby kontynuować.</p>
-                        <button onClick={login}>Zaloguj</button>
-                    </section>
+                    <LoginSite onLogin={login} />
                 ) : (
                         <>
                         <FileList
@@ -211,13 +214,14 @@ export default function App() {
                                 onCreateFolder={handleCreateFolder}
                         />
 
-                        {status && (
+                        {status && !status.includes('OK') && (
                             <section className="card">
                                 <p className="hint">{status}</p>
                             </section>
                         )}
 
                         {showAbout && <AboutModal onClose={() => setShowAbout(false)} />}
+                        {showStats && <StatisticsModal token={token} onClose={() => setShowStats(false)} />}
                     </>
                 )}
             </main>

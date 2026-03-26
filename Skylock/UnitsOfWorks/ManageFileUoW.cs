@@ -24,7 +24,7 @@ namespace Skylock.UnitsOfWorks
             _mapper = mapper;
             _storagePath = configuration["LocalStorage:BasePath"];
         }
-        public async Task<Skylock.Database.Models.File> AddFileToDB(string keycloakId, string originalFilename, string localFileName, string storageAggregateType, string? storagePath)
+        public async Task<Skylock.Database.Models.File> AddFileToDB(string keycloakId, string originalFilename, string localFileName, string storageAggregateType, string? storagePath, long fileSize)
         {
             Skylock.Database.Models.File file = new Skylock.Database.Models.File
             {
@@ -34,7 +34,9 @@ namespace Skylock.UnitsOfWorks
                 StorageType = storageAggregateType,
                 UploadedAt = DateTime.UtcNow,
                 FilePath = storagePath??string.Empty,
-                IsDirectory = false
+                IsDirectory = false,
+                Size = fileSize
+
             };
 
             await _dbContext.AddAsync(file);
