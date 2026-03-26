@@ -88,3 +88,27 @@ export async function deleteFileApi(token: string, id: string) {
         credentials: 'include',
     })
 }
+
+export interface StatisticsDTO {
+    usedSpace: number // MB
+}
+
+export async function getUsedSpace(token: string | undefined): Promise<StatisticsDTO> {
+    const res = await fetch('/api/Statistics/GetUsedSpace', {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include',
+    })
+    if (!res.ok) throw new Error(`GetUsedSpace failed ${res.status}`)
+    return (await res.json()) as StatisticsDTO
+}
+
+export async function getAmountOfFiles(token: string | undefined): Promise<number> {
+    const res = await fetch('/api/Statistics/GetAmountOfFiles', {
+        method: 'GET',
+        headers: { Authorization: `Bearer ${token}` },
+        credentials: 'include',
+    })
+    if (!res.ok) throw new Error(`GetAmountOfFiles failed ${res.status}`)
+    return (await res.json()) as number
+}

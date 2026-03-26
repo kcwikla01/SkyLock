@@ -19,5 +19,6 @@ namespace Skylock.Database.Models
         public string FilePath { get; set; }
         public User User { get; set; }
         public bool IsDirectory { get; set; } = false;
+        public double Size { get; set; }
     }
 }

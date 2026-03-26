@@ -49,6 +49,9 @@ namespace Skylock.Database.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<double>("Size")
+                        .HasColumnType("float");
+
                     b.Property<string>("StorageType")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
