@@ -1,5 +1,6 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using Skylock.Autofac;
@@ -11,7 +12,7 @@ var builder = WebApplication.CreateBuilder(args);
 var configuration = builder.Configuration;
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddControllers();
-// ---- CORS (jeœli frontend na innym porcie) ----
+// ---- CORS (jeÅ›li frontend na innym porcie) ----
 builder.Services.AddCors(options =>
 {
     options.AddDefaultPolicy(policy =>
@@ -33,6 +34,16 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddOpenApiWithAuth(configuration);
 builder.Services.AddAuth(configuration);
 builder.Services.AddDbContext<SkylockDbContext>();
+
+builder.Services.Configure<FormOptions>(options =>
+{
+    options.MultipartBodyLengthLimit = 524288000; // 500MB
+});
+
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.Limits.MaxRequestBodySize = 524288000; // 500MB
+});
 
 builder.Services.AddAutoMapper(cfg => { }, typeof(MapperProfile).Assembly);
 var app = builder.Build();

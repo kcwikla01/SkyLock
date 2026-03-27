@@ -31,9 +31,11 @@ export default function App() {
     const [directories, setDirectories] = useState<string[]>([]);
     const [currentPath, setCurrentPath] = useState<string>("");
 
-    // showAbout state + setter (this is where setShowAbout comes from)
     const [showAbout, setShowAbout] = useState(false)
     const [showStats, setShowStats] = useState(false)
+
+    // ← wyciągnięte tutaj żeby było dostępne w JSX i przekazane do FileList
+    const sub = (tokenParsed as any)?.sub as string | undefined
 
     const handleFolderClick = (folderName: string) => {
         const nextPath = currentPath === "" ? folderName : `${currentPath}\\${folderName}`;
@@ -97,7 +99,6 @@ export default function App() {
             const t = await getToken()
             if (!t) { setStatus('Brak tokenu'); return }
 
-            const sub = (tokenParsed as any)?.sub as string | undefined
             if (!sub) { setStatus('Brak Keycloak sub'); return }
 
             const res = await api.downloadEncryptedFilePrefixed(t, id)
@@ -160,10 +161,8 @@ export default function App() {
             const t = await getToken()
             if (!t) { setStatus('Brak tokenu'); return }
 
-            const sub = (tokenParsed as any)?.sub as string | undefined
             if (!sub) { setStatus('Brak Keycloak sub'); return }
 
-            // encrypt and upload
             const encRes = await encryptFilePrefixedIV(file, sub)
             const encryptedBlob = encRes.blob
             const res = await api.uploadEncryptedFilePrefixed(t, encryptedBlob, file.name, currentPath)
@@ -193,25 +192,27 @@ export default function App() {
 
     return (
         <div className="page">
-            <Header authenticated={authenticated} displayName={displayName} onLogout={logout} onAboutSite={handleAboutSite} onStatsSite= {handleStatsSite} />
+            <Header authenticated={authenticated} displayName={displayName} onLogout={logout} onAboutSite={handleAboutSite} onStatsSite={handleStatsSite} />
 
             <main className="content">
                 {!authenticated ? (
                     <LoginSite onLogin={login} />
                 ) : (
-                        <>
+                    <>
                         <FileList
-                                files={files}
-                                busyId={busyId}
-                                busyUpload={busyUpload}
-                                onDownload={handleDownload}
-                                onDelete={handleDelete}
-                                onUpload={handleUpload}
-                                directories={directories || []}
-                                currentPath={currentPath}
-                                onFolderClick={handleFolderClick}
-                                onBack={handleBack}
-                                onCreateFolder={handleCreateFolder}
+                            files={files}
+                            busyId={busyId}
+                            busyUpload={busyUpload}
+                            sub={sub ?? ''}
+                            getToken={getToken}
+                            onDownload={handleDownload}
+                            onDelete={handleDelete}
+                            onUpload={handleUpload}
+                            directories={directories || []}
+                            currentPath={currentPath}
+                            onFolderClick={handleFolderClick}
+                            onBack={handleBack}
+                            onCreateFolder={handleCreateFolder}
                         />
 
                         {status && !status.includes('OK') && (

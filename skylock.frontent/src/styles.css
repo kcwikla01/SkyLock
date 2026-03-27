@@ -465,3 +465,39 @@ h2 {
     font-size: 0.82rem;
     color: #b0bad8;
 }
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative;
+    background: #1a1a2e;
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 90vw;
+}
+
+.modal-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.modal-filename {
+    color: #aaa;
+    font-size: 0.9rem;
+    margin-bottom: 0.75rem;
+    text-align: center;
+}
