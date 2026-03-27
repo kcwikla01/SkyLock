@@ -8,6 +8,7 @@ type Props = {
     thumbnailUrl?: string
     onDownload: (f: FileDto) => void
     onDelete: (f: FileDto) => void
+    onPreview: (f: FileDto) => void
 }
 
 // Funkcja dobierająca ikonę na podstawie rozszerzenia
@@ -20,6 +21,9 @@ const getFileIcon = (fileName: string) => {
         case 'png':
         case 'gif':
         case 'bmp': return 'bi-file-earmark-image'; // Ikona dla obrazów
+        case 'mp3':
+        case 'wav':
+        case 'ogg': return 'bi-music-note-beamed';
         case 'zip':
         case 'rar':
         case '7z': return 'bi-file-earmark-zip';
@@ -30,7 +34,7 @@ const getFileIcon = (fileName: string) => {
     }
 };
 
-export default function FileTile({ file, name, id, isBusy, thumbnailUrl, onDownload, onDelete }: Props) {
+export default function FileTile({ file, name, id, isBusy, thumbnailUrl, onDownload, onDelete, onPreview }: Props) {
     return (
         <div className="tile">
             <div className="preview-container">
@@ -52,6 +56,9 @@ export default function FileTile({ file, name, id, isBusy, thumbnailUrl, onDownl
                 </button>
                 <button type="button" className="icon-btn danger" disabled={isBusy} onClick={() => onDelete(file)}>
                     <i className="bi bi-trash"></i>
+                </button>
+                <button type="button" className="icon-btn" disabled={isBusy} onClick={() => onPreview(file)}>
+                    <i className="bi bi-eye"></i> 
                 </button>
             </div>
         </div>
