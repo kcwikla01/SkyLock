@@ -13,7 +13,6 @@ namespace Skylock.Aggregate
     public class LocalStorageAggregate : StorageAggregate
     {
         public string StoragePath;
-        private readonly byte[] _aesKey;
 
         public LocalStorageAggregate(IConfiguration configuration)
         {
@@ -23,21 +22,6 @@ namespace Skylock.Aggregate
             }
             StoragePath = configuration["LocalStorage:BasePath"];
 
-            var keyB64 = configuration["Encryption:AesKeyBase64"];
-            if (string.IsNullOrWhiteSpace(keyB64))
-                throw new InvalidOperationException("Missing config: Encryption:AesKeyBase64 (Base64).");
-
-            try
-            {
-                _aesKey = Convert.FromBase64String(keyB64);
-            }
-            catch (FormatException ex)
-            {
-                throw new InvalidOperationException("Encryption:AesKeyBase64 must be Base64.", ex);
-            }
-
-            if (!(_aesKey.Length == 16 || _aesKey.Length == 24 || _aesKey.Length == 32))
-                throw new InvalidOperationException("AES key must be 16/24/32 bytes (Base64-encoded).");
         }
 
         public static StorageAggregate? CreateOrDefault(string storageAggregateType, IConfiguration configuration)
